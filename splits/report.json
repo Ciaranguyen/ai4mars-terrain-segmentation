@@ -1,0 +1,21 @@
+{
+  "stats": {
+    "n_images": 16064,
+    "void_pct": 44.441445427111894,
+    "soil": 37.2404708320716,
+    "bedrock": 49.80363717662453,
+    "sand": 12.034527060846377,
+    "big_rock": 0.9213649304574907,
+    "pct_no_big_rock": 86.1429282868526
+  },
+  "sclk": {
+    "cut_index": 12851,
+    "n_test_2": 3213,
+    "mean_gap": 14247.342152773455,
+    "n_outlier_gaps_10x": 524,
+    "n_gaps": 16063,
+    "largest_gap_index": 913,
+    "gap_at_cut": 24,
+    "n_duplicate_sclk": 37
+  }
+}

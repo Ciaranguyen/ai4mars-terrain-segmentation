@@ -1,0 +1,10 @@
+numpy
+scipy
+pandas
+matplotlib
+opencv-python
+scikit-image
+scikit-learn
+joblib
+torch
+segmentation-models-pytorch
