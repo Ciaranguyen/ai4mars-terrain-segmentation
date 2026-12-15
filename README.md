@@ -3,7 +3,7 @@
 Semantic segmentation of Mars terrain (soil, bedrock, sand, big rock) on grayscale Navcam images from the Curiosity rover, using the AI4Mars dataset. The project builds a classical image-processing pipeline, measures what each step contributes, and compares it against Random Forest and U-Net baselines, including robustness to synthetic image degradation and the effect of image restoration.
 
 ## Motivation
-<!-- TODO (write in your own words, 3-5 sentences): why Mars terrain, why compare classical vs. learned methods, what question you wanted to answer. -->
+I am interested in how robots explore Mars and other planets, and my coursework and projects all point toward understanding planetary terrain. A rover that cannot tell sand or a large rock from safe ground may get stuck or damaged, and with minutes of signal delay to Earth, it must judge the terrain by itself. I am also interested in a broader problem: how robots on other planets can detect and tolerate errors so that a mission does not fail. This project was my first step in that direction. I compared classical image processing with machine learning for segmenting Mars terrain, and asked which methods stay reliable when the images get worse, for example blurred, noisy or dark.
 
 ## Data
 - **AI4Mars v0.6** (merged release), Curiosity Navcam subset (`msl/ncam`): 16,064 labeled training images and 322 expert-labeled test images, 1024×1024, 8-bit grayscale. Source: Zenodo record 15995036. The dataset is **not** included in this repository.
@@ -12,7 +12,7 @@ Semantic segmentation of Mars terrain (soil, bedrock, sand, big rock) on graysca
 - Main evaluation uses the **min3** expert labels (pixels where at least 3 experts agreed).
 - Train/validation split is grouped by sol (Mars day) to avoid near-duplicate frames leaking across splits. A second split (Split-2) trains on early-mission images and tests on late-mission images.
 
-## What the data looks like (measured)
+## What the data looks like
 - Dark and low-contrast images: median brightness 59/255, median standard deviation 22.
 - Uneven illumination within an image: on average 68 gray levels between the brightest and darkest 64×64 blocks.
 - Strong class imbalance: big rock is only 0.79% of labeled pixels; about 45% of pixels are void.
@@ -30,7 +30,7 @@ Semantic segmentation of Mars terrain (soil, bedrock, sand, big rock) on graysca
 | C⁻ | Shallow U-Net (3-level encoder) |
 | C | U-Net with a full ResNet-18 encoder (ImageNet-pretrained), 3 seeds |
 
-## Results (322 test images, min3 labels)
+## Results 
 ![Method comparison](figs/readme_method_comparison.png)
 
 | Level | mIoU | 95% CI (bootstrap) | Pixel acc. | IoU soil | IoU bedrock | IoU sand | IoU big rock |
@@ -86,11 +86,11 @@ Section 6 of the notebook prints U-Net mIoU 0.864 for seed 42. That table was ge
 - The area range of the big-rock rule is too narrow, which prevents the classical pipeline from detecting large rocks.
 
 ## What I learned
-<!-- TODO (write in your own words, 3-5 sentences). -->
+The most surprising result was that the best model was also the most fragile: U-Net reached 0.84 mIoU on clean images but lost up to 81% under motion blur, while the much weaker classical pipeline barely changed. I also learned that restoring an image only helps when the degradation is modeled correctly, and that a single good number is not enough: when one U-Net checkpoint could not be reproduced, I reevaluated it and reported the mean over three seeds instead. These lessons shape what I want to do next: build perception and fault-detection methods that notice when a robot's inputs become unreliable, so a planetary mission can still make safe decisions.
 
 ## References
-- AI4Mars dataset, v0.6, Zenodo record 15995036.
-<!-- TODO: add the AI4Mars paper and any other references you cite in the report -->
+- R. M. Swan, D. Atha, H. A. Leopold, M. Gildner, S. Oij, C. Chiu, and M. Ono. "AI4MARS: A Dataset for Terrain-Aware Autonomous Driving on Mars." In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Workshops*, 2021. [PDF](https://openaccess.thecvf.com/content/CVPR2021W/AI4Space/papers/Swan_AI4MARS_A_Dataset_for_Terrain-Aware_Autonomous_Driving_on_Mars_CVPRW_2021_paper.pdf)
+- AI4Mars dataset, v0.6 (merged release). Zenodo record 15995036.
 
 ## Context
 Developed as individual work for the Digital Image Processing course at Phenikaa University, Vietnam (2026).
