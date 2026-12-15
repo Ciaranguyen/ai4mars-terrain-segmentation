@@ -3,7 +3,7 @@
 Semantic segmentation of Mars terrain (soil, bedrock, sand, big rock) on grayscale Navcam images from the Curiosity rover, using the AI4Mars dataset. The project builds a classical image-processing pipeline, measures what each step contributes, and compares it against Random Forest and U-Net baselines, including robustness to synthetic image degradation and the effect of image restoration.
 
 ## Motivation
-I am interested in how robots explore Mars and other planets, and my coursework and projects all point toward understanding planetary terrain. A rover that cannot tell sand or a large rock from safe ground may get stuck or damaged, and with minutes of signal delay to Earth, it must judge the terrain by itself. I am also interested in a broader problem: how robots on other planets can detect and tolerate errors so that a mission does not fail. This project was my first step in that direction. I compared classical image processing with machine learning for segmenting Mars terrain, and asked which methods stay reliable when the images get worse, for example blurred, noisy or dark.
+I am interested in how robots explore Mars and other planets, most of my projects point toward understanding planetary terrain. A rover that cannot tell sand or a large rock from safe ground may get stuck or damaged, and with minutes of signal delay to Earth, it must judge the terrain by itself. I am also interested in a broader problem: how robots on other planets can detect and tolerate errors so that a mission does not fail. This project was my first step in that direction. I compared classical image processing with machine learning for segmenting Mars terrain, and asked which methods stay reliable when the images get worse, for example blurred, noisy or dark.
 
 ## Data
 - **AI4Mars v0.6** (merged release), Curiosity Navcam subset (`msl/ncam`): 16,064 labeled training images and 322 expert-labeled test images, 1024×1024, 8-bit grayscale. Source: Zenodo record 15995036. The dataset is **not** included in this repository.
@@ -30,7 +30,7 @@ I am interested in how robots explore Mars and other planets, and my coursework 
 | C⁻ | Shallow U-Net (3-level encoder) |
 | C | U-Net with a full ResNet-18 encoder (ImageNet-pretrained), 3 seeds |
 
-## Results 
+## Results on 322 test images with min3 labels
 ![Method comparison](figs/readme_method_comparison.png)
 
 | Level | mIoU | 95% CI (bootstrap) | Pixel acc. | IoU soil | IoU bedrock | IoU sand | IoU big rock |
@@ -66,10 +66,8 @@ code/        # bac_a.py (classical pipeline), feats_b.py, bac_b.py (A′ to B++)
              # metrics.py, unet_io.py, analysis.py (metrics, tests, figures)
 splits/      # image ID lists for each split
 figs/        # figures, with English captions in figs/README.md
-results/     # summary.json (all numbers in this README), logs and metrics
+results/     # summary.json (all numbers in this README)
 ```
-<!-- TODO: adjust to the folders you actually include -->
-
 ## How to reproduce
 - Runs on Google Colab (U-Net training used a Tesla T4 GPU, about 1 hour per seed).
 - Set the variable `P` in the notebook to your own Google Drive folder, and set `CHAY_LAI = True` to rerun experiments instead of reading saved results. The first run downloads AI4Mars from Zenodo and builds the 512×512 cache.
@@ -86,7 +84,7 @@ Section 6 of the notebook prints U-Net mIoU 0.864 for seed 42. That table was ge
 - The area range of the big-rock rule is too narrow, which prevents the classical pipeline from detecting large rocks.
 
 ## What I learned
-The most surprising result was that the best model was also the most fragile: U-Net reached 0.84 mIoU on clean images but lost up to 81% under motion blur, while the much weaker classical pipeline barely changed. I also learned that restoring an image only helps when the degradation is modeled correctly, and that a single good number is not enough: when one U-Net checkpoint could not be reproduced, I reevaluated it and reported the mean over three seeds instead. These lessons shape what I want to do next: build perception and fault-detection methods that notice when a robot's inputs become unreliable, so a planetary mission can still make safe decisions.
+The most surprising result was that the best model was also the most fragile: U-Net reached 0.84 mIoU on clean images but lost up to 81% under motion blur, while the much weaker classical pipeline barely changed. I also learned that restoring an image only helps when the degradation is modeled correctly, and that a single good number is not enough: when one U-Net checkpoint could not be reproduced, I re-evaluated it and reported the mean over three seeds instead. These lessons shape what I want to do next: build perception and fault-detection methods that notice when a robot's inputs become unreliable, so a planetary mission can still make safe decisions.
 
 ## References
 - R. M. Swan, D. Atha, H. A. Leopold, M. Gildner, S. Oij, C. Chiu, and M. Ono. "AI4MARS: A Dataset for Terrain-Aware Autonomous Driving on Mars." In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Workshops*, 2021. [PDF](https://openaccess.thecvf.com/content/CVPR2021W/AI4Space/papers/Swan_AI4MARS_A_Dataset_for_Terrain-Aware_Autonomous_Driving_on_Mars_CVPRW_2021_paper.pdf)
